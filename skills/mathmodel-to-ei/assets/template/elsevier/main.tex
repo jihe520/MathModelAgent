@@ -1,0 +1,121 @@
+% Elsevier journal article -- MathModelAgent built-in academic template (elsevier)
+% Class files: elsarticle.cls 3.4c and elsarticle-num.bst 2.1 (Elsevier, LPPL 1.3), unmodified.
+% This is the single-column preprint used for submission. Journals that ask for the CAS
+% template (cas-sc / cas-dc) or for author-year citations: download the template from
+% https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions
+% and give it to the agent instead.
+% Compile with pdfLaTeX and BibTeX: latexmk -pdf main.tex
+%
+% Rules (Elsevier policies and journal guides for authors, checked 2026-12-09; the target
+% journal's Guide for Authors wins):
+% - Abstract: one paragraph, usually at most 250 words, without references.
+% - Keywords: 1-7, separated by \sep. Highlights: 3-5 bullet points of at most 85 characters
+%   each (including spaces), if the journal asks for them.
+% - End matter as the journal asks, commonly: CRediT authorship contribution statement,
+%   declaration of competing interest, data availability and, if AI was used, the generative
+%   AI declaration (see below).
+% - Citations: numbered with elsarticle-num.bst, [1], [2-4].
+% - Figures: the figure profile makes single-column figures 90 mm (255 pt) wide and wide
+%   figures 390 pt (this preprint's \textwidth); include them at natural size and check the
+%   journal's artwork guidelines for final sizes. English text only; vector PDF preferred.
+% - AI use (Elsevier generative AI policy, updated December 2026): AI tools must not be listed
+%   or cited as authors. Declare the use of generative AI in a separate section placed before
+%   the references, titled and worded as below. Basic checks of grammar, spelling and
+%   punctuation need no declaration.
+% Every [[...]] is a placeholder; check_manuscript.py reports any that remain.
+
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\journal{[[Journal Name]]}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{[[Title: name the problem and the method]]}
+
+\author[label1]{[[First Author]]\corref{cor1}}
+\ead{[[email address]]}
+\cortext[cor1]{Corresponding author.}
+\author[label2]{[[Second Author]]}
+
+\affiliation[label1]{organization={[[Department, Organization]]},
+            city={[[City]]},
+            country={[[Country]]}}
+\affiliation[label2]{organization={[[Department, Organization]]},
+            city={[[City]]},
+            country={[[Country]]}}
+
+\begin{abstract}
+[[One paragraph of at most 250 words: the problem, the method, the data and the main
+quantitative results.]]
+\end{abstract}
+
+% Delete the highlights if the journal does not ask for them.
+\begin{highlights}
+\item {[[Highlight 1, at most 85 characters]]}
+\item {[[Highlight 2, at most 85 characters]]}
+\item {[[Highlight 3, at most 85 characters]]}
+\end{highlights}
+
+\begin{keyword}
+[[keyword one]] \sep [[keyword two]] \sep [[keyword three]]
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:introduction}
+[[Motivate the specific problem, the gap in existing work and the contributions of this paper.
+Cite verified sources like this~\cite{placeholder}.]]
+
+\section{Related work}
+[[Group prior work by approach and state how this paper differs.]]
+
+\section{Problem formulation}
+[[Define the variables, objective, constraints and assumptions that the results depend on.]]
+
+\section{Methodology}
+[[Describe the model or algorithm in enough detail to reproduce it.]]
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics{figures/convergence.pdf}
+%   \caption{Best objective value of four algorithms over 200 iterations.}
+%   \label{fig:convergence}
+% \end{figure}
+
+\section{Experiments and results}
+[[Data, settings, baselines, metrics and results that support each claim.]]
+
+\section{Discussion}
+[[Interpretation, sensitivity and the limits of the results.]]
+
+\section{Conclusions}
+[[Main findings and future work, without claims beyond the experiments.]]
+
+\section*{CRediT authorship contribution statement}
+[[First Author: Conceptualization, Methodology, Writing -- original draft. Second Author: ...]]
+
+\section*{Declaration of competing interest}
+[[The authors declare that they have no known competing financial interests or personal
+relationships that could have appeared to influence the work reported in this paper.]]
+
+\section*{Data availability}
+[[Where the data and code can be obtained, or why they cannot be shared.]]
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work, the author(s) used [[name of the tool or service]] in order
+to [[reason]]. After using this tool/service, the author(s) reviewed and edited the content as
+needed and take(s) full responsibility for the content of the published article.
+
+\section*{Acknowledgements}
+[[Funding and thanks, if any.]]
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

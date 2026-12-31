@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": {
+    "zh-CN": "Elsevier 期刊",
+    "en": "Elsevier journal"
+  },
+  "description": {
+    "zh-CN": "elsarticle 单栏投稿稿；期刊要求 CAS 模板时，从 Elsevier 官网下载后提供给 Agent",
+    "en": "Single-column elsarticle submission; if the journal asks for the CAS template, download it from Elsevier and give it to the agent"
+  },
+  "language": "en",
+  "entryFile": "main.tex",
+  "order": 40,
+  "defaultFor": [],
+  "links": [
+    {
+      "label": {
+        "zh-CN": "Elsevier LaTeX 说明与模板",
+        "en": "Elsevier LaTeX instructions"
+      },
+      "url": "https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions"
+    }
+  ]
+}

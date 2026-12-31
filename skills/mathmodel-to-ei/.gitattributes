@@ -1,0 +1,6 @@
+# Preserve the upstream template bytes (IEEE ships CRLF files) so both SHA-256 manifests
+# match on every OS; these files are never edited, only replaced by newer releases.
+assets/ieee-conference-2019/* -text
+assets/template/*/*.cls -text
+assets/template/*/*.bst -text
+assets/template/*/README-*.md -text
