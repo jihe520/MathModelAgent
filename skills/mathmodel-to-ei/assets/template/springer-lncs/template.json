@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": {
+    "zh-CN": "Springer 会议录（LNCS / CCIS）",
+    "en": "Springer proceedings (LNCS / CCIS)"
+  },
+  "description": {
+    "zh-CN": "Springer llncs 单栏会议录模板，适用于 LNCS、CCIS 等计算机科学会议录",
+    "en": "Single-column llncs template for LNCS, CCIS and other Springer computer science proceedings"
+  },
+  "language": "en",
+  "entryFile": "main.tex",
+  "order": 30,
+  "defaultFor": [],
+  "links": [
+    {
+      "label": {
+        "zh-CN": "LNCS 作者与编者须知",
+        "en": "LNCS information for authors and editors"
+      },
+      "url": "https://link.springer.com/series/558/information-for-authors-and-editors"
+    }
+  ]
+}

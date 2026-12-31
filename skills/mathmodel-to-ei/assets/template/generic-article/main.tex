@@ -1,0 +1,94 @@
+% Generic English journal manuscript -- MathModelAgent built-in academic template (generic-article)
+% Uses only the standard article class and common packages, so it compiles anywhere. Use it
+% for journals without their own template, or before the target journal is chosen; once the
+% journal is known, follow its Guide for Authors or use its template.
+% Compile with pdfLaTeX and BibTeX: latexmk -pdf main.tex
+%
+% Rules (common journal practice and COPE guidance, checked 2026-12-09; the journal's Guide for
+% Authors wins):
+% - Single column, 11 pt, A4 with 25 mm margins; one-and-a-half spacing if the journal asks
+%   for a review copy (\usepackage{setspace} and \onehalfspacing).
+% - Abstract: one paragraph of about 150-250 words; then 3-6 keywords.
+% - End matter before the references: acknowledgments and funding, declaration of competing
+%   interests, data availability, and the AI use statement.
+% - Citations: numbered in order of first citation with unsrtnat (natbib), [1], [2-4].
+% - Figures: single column, so figure = \textwidth = 455 pt (160 mm). Label text about 9 pt in a
+%   Times-like font, English only; vector PDF preferred.
+% - AI use (COPE position statement): AI tools cannot be listed as authors; disclose how they
+%   were used in the Materials and Methods or a similar section. This skeleton keeps a separate
+%   statement before the references; move it if the journal asks. Authors are responsible for
+%   all content.
+% Every [[...]] is a placeholder; check_manuscript.py reports any that remain.
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{[[Title: name the problem and the method]]}
+\author{[[First Author]]\thanks{[[Department, Organization, City, Country; email address]]}
+  \and [[Second Author]]\thanks{[[Department, Organization, City, Country]]}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+[[One paragraph of 150-250 words: the problem, the method, the data and the main quantitative
+results.]]
+\end{abstract}
+
+\noindent\textbf{Keywords:} [[keyword one; keyword two; keyword three]]
+
+\section{Introduction}
+[[Motivate the specific problem, the gap in existing work and the contributions of this paper.
+Cite verified sources like this~\cite{placeholder}.]]
+
+\section{Related work}
+[[Group prior work by approach and state how this paper differs.]]
+
+\section{Problem formulation}
+[[Define the variables, objective, constraints and assumptions that the results depend on.]]
+
+\section{Methodology}
+[[Describe the model or algorithm in enough detail to reproduce it.]]
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{figures/convergence.pdf}
+%   \caption{Best objective value of four algorithms over 200 iterations.}
+%   \label{fig:convergence}
+% \end{figure}
+
+\section{Experiments and results}
+[[Data, settings, baselines, metrics and results that support each claim.]]
+
+\section{Discussion}
+[[Interpretation, sensitivity and the limits of the results.]]
+
+\section{Conclusions}
+[[Main findings and future work, without claims beyond the experiments.]]
+
+\section*{Acknowledgments}
+[[Funding and thanks, if any.]]
+
+\section*{Declaration of competing interests}
+[[State any competing interests, or that there are none.]]
+
+\section*{Data availability}
+[[Where the data and code can be obtained, or why they cannot be shared.]]
+
+\section*{Use of AI tools}
+[[Name the AI tools used, what they were used for (text, figures, code), and how the authors
+checked the output. The authors take full responsibility for the content.]]
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

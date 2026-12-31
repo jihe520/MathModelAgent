@@ -1,0 +1,116 @@
+% 中文学术期刊论文——MathModelAgent 内置学术模板（chinese-journal）
+% 使用 ctexart 文档类（ctex 宏集）和 gbt7714 宏包（GB/T 7714 参考文献），两者都随 TeX Live、
+% MiKTeX 提供，模板不另附类文件。各刊版式差别较大：目标期刊提供 Word 或 LaTeX 模板时，从期刊
+% 官网下载后提供给 Agent，按期刊模板排版。
+% 编译：XeLaTeX + BibTeX，latexmk -xelatex main.tex
+%
+% 规则（GB/T 7713.2—2022《学术论文编写规则》、GB/T 7714—2025《信息与文献 参考文献著录规则》，
+% 2026-12-09 核对；以目标期刊的投稿须知为准）：
+% - 题名简明确切，概括研究问题和方法，不用非公知的缩略语和公式。
+% - 中文摘要写成报道性摘要：目的、方法、结果、结论，一段，不用图表、公式和引文，不写“本文”
+%   之类的套话；字数以期刊要求为准（GB/T 7713.2 建议报道性摘要 400 字左右）。关键词 3~8 个。
+% - 中图分类号、文献标志码不在 GB/T 7713.2 里，是期刊惯例：按《中国图书馆分类法》和期刊要求填写。
+% - 英文题名、作者、单位、Abstract、Key words 与中文内容对应；英文摘要按英文论文的习惯写，不逐句直译。
+% - 收稿日期、基金项目、作者简介放在首页脚注，按期刊要求增删。
+% - 参考文献：现行标准为 GB/T 7714—2025（2026-07-01 实施，取代 2015 版），用顺序编码制，正文按
+%   首次引用顺序编号。本骨架用 gbt7714-numerical，各版 TeX 发行版都能编译；gbt7714 宏包 3.0 起
+%   默认按 2025 版著录，旧发行版输出 2015 版格式。期刊要求 2025 版时：kpsewhich 能找到
+%   gbt7714-2025-numeric.bst 就改用它，找不到先更新 gbt7714 宏包。
+% - 图表：双栏排版，单栏图宽 82 mm（\columnwidth），通栏图用 figure* 宽 170 mm（\textwidth）；
+%   图中文字用六号（7.5 pt）宋体，西文和数字用 Times New Roman；图题、表题用中文，按“图 1”“表 1”编号。
+% - AI 使用声明（《学术出版中 AIGC 使用边界指南 4.0》，2026-11）：AIGC 不能列为作者；按期刊要求把
+%   声明放在方法、注释、致谢或附件等部分，写明使用者、工具及版本号、使用日期、提示词、由 AIGC
+%   生成或参与生成的部分，以及因使用 AIGC 而产生的思路与观点。期刊另有规定的从其规定。
+% 所有 [[...]] 都是占位内容；check_manuscript.py 会报告还没替换的占位。
+
+\documentclass[a4paper,zihao=5,twocolumn]{ctexart}
+\usepackage[top=25mm,bottom=25mm,left=20mm,right=20mm,columnsep=6mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{gbt7714}
+\bibliographystyle{gbt7714-numerical}
+% 西文正文用 Times 风格的 TeX Gyre Termes（TeX Live、MiKTeX 自带）。
+\setmainfont{texgyretermes}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic]
+\ctexset{
+  section = {format = \zihao{4}\heiti\raggedright, beforeskip = 1.5ex, afterskip = 1ex},
+  subsection = {format = \zihao{5}\heiti\raggedright, beforeskip = 1ex, afterskip = 0.5ex}}
+\pagestyle{plain}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+  {\zihao{2}\heiti [[中文题名：点明研究的问题和方法]]\par}
+  \vspace{0.8em}
+  {\zihao{4}\fangsong [[作者一]]\textsuperscript{1}，[[作者二]]\textsuperscript{2}\par}
+  \vspace{0.4em}
+  {\zihao{6}（1.~[[单位名称，城市~邮编]]；2.~[[单位名称，城市~邮编]]）\par}
+\end{center}
+\vspace{0.6em}
+{\zihao{-5}
+\noindent\textbf{摘\quad 要：}[[目的、方法、结果和结论，写成一段，不用图表、公式和引文。]]\par
+\noindent\textbf{关键词：}[[关键词一；关键词二；关键词三]]\par
+\noindent\textbf{中图分类号：}[[分类号]]\qquad\textbf{文献标志码：}[[A]]\par}
+\vspace{1em}
+\begin{center}
+  {\zihao{3}\bfseries [[English Title]]\par}
+  \vspace{0.6em}
+  {\zihao{5}[[AUTHOR One]]\textsuperscript{1}, [[AUTHOR Two]]\textsuperscript{2}\par}
+  \vspace{0.3em}
+  {\zihao{6}(1.~[[Organization, City Postcode, China]]; 2.~[[Organization, City Postcode, China]])\par}
+\end{center}
+\vspace{0.6em}
+{\zihao{-5}
+\noindent\textbf{Abstract:} [[English abstract with the same content as the Chinese one, written
+as English rather than translated sentence by sentence.]]\par
+\noindent\textbf{Key words:} [[keyword one; keyword two; keyword three]]\par}
+\vspace{1.5em}
+}]
+
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\zihao{6}收稿日期：[[年-月-日]]\quad 基金项目：[[项目名称（编号）]]\\
+作者简介：[[姓名（出生年—），性别，职称，研究方向]]}
+\endgroup
+
+\section{引言}
+[[说明研究的具体问题、已有研究的不足和本文的贡献。引用核实过的文献，例如\cite{placeholder}。]]
+
+\section{相关研究}
+[[按研究思路归纳已有工作，说明本文与它们的区别。]]
+
+\section{问题描述与模型}
+[[给出变量、目标、约束和结果所依赖的假设。]]
+
+\section{求解方法}
+[[写清模型或算法，细节足以复现。]]
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{figures/convergence.pdf}
+%   \caption{四种算法 200 次迭代的最优目标值}
+%   \label{fig:convergence}
+% \end{figure}
+
+\section{实验与结果分析}
+[[数据、参数设置、对比方法、评价指标，以及支撑每个结论的结果。]]
+
+\section{结论}
+[[主要结论、局限和后续工作，不超出实验所能支持的范围。]]
+
+\section*{致谢}
+[[资助与致谢；没有可删去。]]
+
+\section*{AI 使用声明}
+声明：在本研究[[具体部分]]的准备过程中，作者使用了[[工具及版本号]]辅助完成[[用途]]。
+[[使用日期、主要提示词、由 AIGC 生成或参与生成的内容，以及作者如何核对；作者对全部内容负责。]]
+
+\bibliography{references}
+
+\end{document}

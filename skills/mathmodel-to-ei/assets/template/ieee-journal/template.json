@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": {
+    "zh-CN": "IEEE 期刊论文",
+    "en": "IEEE journal paper"
+  },
+  "description": {
+    "zh-CN": "IEEEtran 期刊通用版（Transactions / Letters 等）；目标期刊有专用模板时，从 IEEE 模板选择器下载后提供给 Agent",
+    "en": "Generic IEEEtran journal article; if your journal has its own template, download it from the IEEE Template Selector and give it to the agent"
+  },
+  "language": "en",
+  "entryFile": "main.tex",
+  "order": 20,
+  "defaultFor": [],
+  "links": [
+    {
+      "label": {
+        "zh-CN": "IEEE 模板选择器",
+        "en": "IEEE Template Selector"
+      },
+      "url": "https://template-selector.ieee.org/"
+    }
+  ]
+}

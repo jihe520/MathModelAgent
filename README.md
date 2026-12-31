@@ -122,18 +122,19 @@ MathModelAgent SKILL —— 直接在 Harness 中驱动的数学建模自动化�
 | [4drawio](./skills/4drawio/SKILL.md) | 绘制技术路线、求解流程与模型结构图 | 可编辑的 DrawIO 图与 PDF |
 | [5writing](./skills/5writing/SKILL.md) | 选择比赛模板，组织和排版论文 | Typst / LaTeX 论文源码与 PDF |
 | [6verity](./skills/6verity/SKILL.md) | 核对数值、引用、图表、编译与提交要求 | 验收报告与待修复问题 |
-| [mathmodel-to-ei](./skills/mathmodel-to-ei/SKILL.md) | 将完整数模论文改写为英文会议论文 | IEEE LaTeX 源码、PDF 与改稿说明 |
+| [mathmodel-to-ei](./skills/mathmodel-to-ei/SKILL.md) | 将完整数模论文改写为英文会议、期刊论文或中文期刊论文 | LaTeX / Word 稿件、PDF 与改稿说明 |
 | [doctor](./skills/doctor/SKILL.md) | 检查工作流依赖，指导补齐环境 | 环境检查结果与安装指引 |
 | [typst-author](./skills/typst-author/SKILL.md) | 编写、修改和排查 Typst 文档 | Typst 源码与排版修复 |
 | [mathmodel-figure-templates](./skills/mathmodel-figure-templates/SKILL.md) | 使用内置科研绘图模板，按需调整样式 | 绘图脚本与 PNG / PDF / SVG |
 | [_references](./skills/_references/SKILL.md) | 提供各阶段共用的建模、写作与图表规范 | 共享参考知识库，由其他 Skills 按需读取 |
 
-### 数模论文转 EI 会议论文
+### 数模论文转学术论文
 
-已有完整的数学建模竞赛论文，可以使用 `mathmodel-to-ei` 提炼研究主线、重组章节、改写英文正文并整理图表。内置 IEEE conference LaTeX 模板，交付论文源码、编译成功的 PDF 和改稿说明；目标会议有指定模板时优先使用指定模板。
+已有完整的数学建模竞赛论文，可以使用 `mathmodel-to-ei` 提炼研究主线、重组章节、按目标语言的写作习惯重写正文（不逐句直译）并重绘图表。内置 IEEE 会议、IEEE 期刊、Springer LNCS、Elsevier、通用英文期刊、中文学术期刊 6 个 LaTeX 模板，以及收敛曲线、对比柱图、甘特图等 7 个绘图模板；目标期刊或会议有指定的 LaTeX / Word 模板时，把模板文件一起交给 Agent。默认使用 IEEE 会议模板。
 
 ```text
 使用 $mathmodel-to-ei，将这篇完整数模论文改写为英文会议论文，交付源码、PDF 和改稿说明。
+使用 $mathmodel-to-ei，用中文学术期刊模板改写这篇数模论文，交付源码、PDF 和改稿说明。
 ```
 
 下图展示了研赛 2025 A 题论文改写为英文会议初稿的示例，包含论文预览与交付清单。初稿仍需补齐作者信息并确认目标会议要求，不代表已录用或被 EI 收录。

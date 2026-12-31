@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": {
+    "zh-CN": "中文学术期刊",
+    "en": "Chinese academic journal"
+  },
+  "description": {
+    "zh-CN": "ctexart 双栏中文期刊稿，中英文摘要、GB/T 7714 参考文献，XeLaTeX 编译",
+    "en": "Two-column Chinese journal paper with Chinese and English abstracts and GB/T 7714 references, compiled with XeLaTeX"
+  },
+  "language": "zh-CN",
+  "entryFile": "main.tex",
+  "order": 60,
+  "defaultFor": [],
+  "links": []
+}

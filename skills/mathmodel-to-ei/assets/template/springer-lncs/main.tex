@@ -1,0 +1,91 @@
+% Springer proceedings paper (LNCS / CCIS and other computer science proceedings) --
+% MathModelAgent built-in academic template (springer-lncs)
+% Class files: llncs.cls v2.26 (2025-02-25, CC BY 4.0, see README-llncs.md) and splncs04.bst
+% (LPPL), unmodified. Author instructions and templates:
+% https://link.springer.com/series/558/information-for-authors-and-editors
+% Compile with pdfLaTeX and BibTeX: latexmk -pdf main.tex
+%
+% Rules (LNCS instructions for authors and llncs documentation, checked 2026-12-09; the
+% conference's call for papers wins):
+% - Keep the class layout: single column, \textwidth 122 mm, 10 pt text; do not change fonts,
+%   margins or spacing. The page limit comes from the call for papers (LNCS full papers are
+%   typically 12-15 pages, short papers 6-11).
+% - Abstract: 150-250 words; then keywords separated by \and.
+% - ORCID iDs are encouraged: add them with \orcidID.
+% - After the acknowledgments, the "Disclosure of Interests" statement is mandatory (credits
+%   environment at the end); write that there are no competing interests if that is the case.
+% - Citations: numbered with splncs04.bst (the class's style), [1], [2,3]. Write Fig.~\ref{...},
+%   Table~\ref{...} and equations as (1).
+% - Figures: single column, so figure = \textwidth = 347 pt (122 mm). Label text about 9 pt in
+%   the printed figure, English only; vector PDF preferred.
+% - AI use (Springer Nature AI policy, linked from the LNCS instructions): AI systems cannot be
+%   authors. Polishing the language with an LLM is permitted and disclosing it is encouraged;
+%   extensive copy editing or writing support must be disclosed. The policy names no section:
+%   state the use in the acknowledgments inside the credits environment.
+% Every [[...]] is a placeholder; check_manuscript.py reports any that remain.
+
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+\begin{document}
+
+\title{[[Title: name the problem and the method]]}
+% \titlerunning{Abbreviated paper title}
+
+% Remove names and affiliations for double-blind review.
+\author{[[First Author]]\inst{1}\orcidID{[[0000-0000-0000-0000]]} \and
+[[Second Author]]\inst{2}}
+\authorrunning{[[F. Author et al.]]}
+
+\institute{[[Organization, City, Country]] \email{[[email address]]} \and
+[[Organization, City, Country]]}
+
+\maketitle
+
+\begin{abstract}
+[[150-250 words: the problem, the method, the data and the main quantitative results.]]
+\keywords{[[First keyword]] \and [[Second keyword]] \and [[Third keyword]]}
+\end{abstract}
+
+\section{Introduction}
+[[Motivate the specific problem, the gap in existing work and the contributions of this paper.
+Cite verified sources like this~\cite{placeholder}.]]
+
+\section{Related Work}
+[[Group prior work by approach and state how this paper differs.]]
+
+\section{Problem Formulation}
+[[Define the variables, objective, constraints and assumptions that the results depend on.]]
+
+\section{Method}
+[[Describe the model or algorithm in enough detail to reproduce it.]]
+
+% \begin{figure}
+%   \centering
+%   \includegraphics[width=\textwidth]{figures/convergence.pdf}
+%   \caption{Best objective value of four algorithms over 200 iterations.}
+%   \label{fig:convergence}
+% \end{figure}
+
+\section{Experiments and Results}
+[[Data, settings, baselines, metrics and results that support each claim.]]
+
+\section{Conclusion}
+[[Main findings, limitations and future work, without claims beyond the experiments.]]
+
+\begin{credits}
+\subsubsection{\ackname} [[Funding and thanks, if any.]]
+[[AI use: name the AI tools, what they wrote or drew (text, figures, code), and how the authors
+checked the output.]]
+
+\subsubsection{\discintname} [[State any competing interests, or write: The authors have no
+competing interests to declare that are relevant to the content of this article.]]
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

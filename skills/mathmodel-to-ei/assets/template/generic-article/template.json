@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": {
+    "zh-CN": "通用英文期刊稿",
+    "en": "Generic English journal manuscript"
+  },
+  "description": {
+    "zh-CN": "标准 article 单栏起稿，目标期刊没有专用模板或还没定投哪本期刊时使用",
+    "en": "Plain single-column article for journals without their own template, or before you pick a journal"
+  },
+  "language": "en",
+  "entryFile": "main.tex",
+  "order": 50,
+  "defaultFor": [],
+  "links": []
+}
